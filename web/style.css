@@ -76,6 +76,9 @@ button.sq[aria-pressed="true"] .jp { color: var(--ink); font-weight: 600; }
 .btn:disabled { opacity: .55; cursor: default; }
 .meter { width: 190px; height: 12px; border-radius: 6px; background: #e3e9e6; overflow: hidden; }
 .meter b { display: block; height: 100%; width: 100%; background: var(--grid); transform-origin: left; transform: scaleX(0); }
+.meter.wide { width: 100%; max-width: 420px; }
+.gate { border: 1.5px solid var(--grid); border-radius: 8px; background: #f1f8f5; padding: 16px 18px; }
+.gate.stack > * + * { margin-top: 12px; }
 .say { border-left: 4px solid var(--pen); background: #fcefed; padding: 11px 15px; }
 .say.calm { border-color: var(--amber); background: #fcf4e6; }
 .field { display: block; }
@@ -119,4 +122,19 @@ table.list { width: 100%; border-collapse: collapse; }
   .practise .sheet { order: -1; }
   .sheet { padding: 20px; }
   .top { gap: 10px 20px; flex-wrap: wrap; }
+}
+
+.foot { max-width: 1120px; margin: 0 auto; padding: 0 24px 40px; color: var(--soft); font-size: 15px; }
+
+@media (max-width: 480px) {
+  main { padding: 16px 12px 48px; }
+  .sheet { padding: 18px 16px; }
+  .top { padding: 12px 16px; }
+  .top nav { margin-left: -10px; gap: 2px; }
+  .top nav a { padding: 6px 10px; font-size: 15px; }
+  .sq { width: 62px; }
+  .sq .box { width: 63px; height: 62px; }
+  .sq .ch { font-size: 38px; }
+  .sq .jp { font-size: 14px; }
+  .sq .note { font-size: 13px; }
 }

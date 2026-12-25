@@ -2,9 +2,12 @@
 
 Spein checks Cantonese pronunciation. Someone reads a sentence aloud, and Spein marks each syllable the way a teacher marks a practice book: ticks for the right ones, red circles for the wrong ones, and a note on whether the start, the ending or the tone was off.
 
-It is a prototype. It runs entirely on this Mac: no account, no API key, and no recording leaves the computer.
+It is a prototype. There are two versions, and neither needs an account or an API key:
 
-## Start it
+- **Online:** open **https://luckyboyyyyy.github.io/spein/** in Chrome or Safari. The first visit downloads a 200 MB speech model. Recordings are checked inside the browser and are never uploaded.
+- **On a Mac:** the full version, which also works without the internet and keeps a history of runs.
+
+## Start the Mac version
 
 Double-click **Start Spein.command**. The page opens at http://localhost:8110 after a few seconds. Keep the Terminal window open while you use it; closing it stops Spein.
 
@@ -30,15 +33,21 @@ Good sentences for planted mistakes are 今日天氣好好 and 一二三四五�
 
 The pitch drawing is worked out separately from the sound itself. It is there to help the learner and does not change the mark.
 
+## How the online version works
+
+There is no server. The browser downloads the page and a smaller copy of the speech model, then does the checking itself, on the graphics chip if it has a usable one and on the processor if not. Before trusting a device, it runs a short test clip and compares the answer. Results stay in that browser tab and go when it is closed.
+
+The model is 199 MB instead of 1.2 GB because its numbers are stored with 4 bits instead of 32. The checking code was rewritten in JavaScript (`online/engine.js`). Given the same model output, it marks all 610 test syllables exactly as the Python version does.
+
 ## What was measured
 
 Full details are on the "How accurate is it?" page and in `data/evaluation.json`.
 
-| Test | Result |
-|---|---|
-| Sample: computer voice with one planted mistake per sentence | 32 of 37 caught |
-| Sample: computer voice reading correctly | 4 of 91 syllables marked by mistake |
-| Public recordings of adults reading formal Chinese | 45 of 234 syllables marked by mistake |
+| Test | Mac version | Online version |
+|---|---|---|
+| Sample: computer voice with one planted mistake per sentence | 32 of 37 caught | 32 of 37 caught |
+| Sample: computer voice reading correctly | 4 of 91 syllables marked by mistake | 4 of 91 |
+| Public recordings of adults reading formal Chinese | 45 of 234 syllables marked by mistake | 46 of 234 |
 
 Limits worth saying out loud:
 
@@ -60,6 +69,7 @@ Limits worth saying out loud:
 | Speech model, unchanged except for file format (`models/char-ctc`) | [ctl/wav2vec2-large-xlsr-cantonese](https://huggingface.co/ctl/wav2vec2-large-xlsr-cantonese), built on Meta's wav2vec2-large-xlsr-53 and trained on Mozilla Common Voice | Apache 2.0 |
 | 12 human clips and their sentences (`data/public_clips`) | [Google FLEURS](https://huggingface.co/datasets/google/fleurs), Cantonese | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | Libraries | PyTorch, Hugging Face Transformers, NumPy, SoundFile, FastAPI, Uvicorn, ffmpeg | Open source, see each project |
+| Browser runtime for the online version | [ONNX Runtime Web](https://github.com/microsoft/onnxruntime), Microsoft | MIT |
 | Sample voice | Sinji, built into macOS | Apple |
 
 The checking, scoring, pitch tracking, web pages, practice sentences and reading table were written for this project, with no code copied from elsewhere. They use well-known methods: CTC alignment, "goodness of pronunciation" scoring and autocorrelation pitch tracking. **They were written by Claude, an AI coding assistant, at the project owner's direction.**
@@ -67,10 +77,11 @@ The checking, scoring, pitch tracking, web pages, practice sentences and reading
 ## Files
 
 - `spein/`: engine (`engine.py`), marks (`scoring.py`), pitch (`pitch.py`), one full check (`checker.py`), web server (`server.py`)
-- `web/`: the pages
+- `web/`: the pages, used by both versions
+- `online/`: the online version. `make_model.py` shrinks the model, `build.py` puts the website together, and the result is on the `gh-pages` branch
 - `data/`: sentences, reading table, planted mistakes, public clips, measured results
 - `runs/`: every check, with its audio. Delete a run's folder to remove that recording. It is private and is not on GitHub, so a fresh copy starts with no past runs
-- `tests/`: `python -m tests.evaluate` repeats the measurement, `python -m unittest tests.test_basics` runs the quick checks
+- `tests/`: `python -m tests.evaluate` repeats the measurement, `python -m unittest tests.test_basics` runs the quick checks, `tests/compare_online.mjs` compares the online version with the Python one
 
 ## Set it up on another Mac
 

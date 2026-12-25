@@ -1,5 +1,6 @@
 const view = document.getElementById("view");
 const live = document.getElementById("live");
+const online = window.SPEIN_ONLINE ? await import("./online.js") : null;  // set only on the public website
 let sentences = [], current = null, custom = { text: "", jyutping: "" }, fresh = null, stopEverything = () => {};
 
 // ---------- helpers ----------
@@ -21,6 +22,7 @@ function svg(tag, props = {}, ...kids) {
   return n;
 }
 async function api(path, opts) {
+  if (online) return online.api(path, opts);
   let r;
   try { r = await fetch(path, opts); } catch { throw new Error("Spein's server is not running. Open “Start Spein” again, then reload this page."); }
   const body = await r.json().catch(() => null);
@@ -77,7 +79,8 @@ async function practise() {
     el("section", { class: "sheet stack" },
       el("div", {}, el("h1", {}, isCustom ? "Read your own sentence aloud" : "Read this aloud"), isCustom ? null : el("p", { class: "soft" }, current.english)),
       isCustom ? customFields(draw) : null,
-      squares, recorder(say), message)));
+      squares, online?.gate(el), recorder(say), message,
+      online ? el("p", { class: "soft small" }, "Your recording is checked on this device. It is not uploaded or kept.") : null)));
 }
 
 function customFields(draw) {
@@ -106,7 +109,7 @@ function recorder(say) {
   const file = el("input", { type: "file", accept: "audio/*,.opus,.m4a,.ogg", hidden: true, onchange: e => { if (e.target.files[0]) send(e.target.files[0], "file"); e.target.value = ""; } });
   const pick = el("button", { class: "btn", type: "button", onclick: () => file.click() }, "Use an audio file");
   const hear = el("button", { class: "btn", type: "button", onclick: () => {
-    const voice = speechSynthesis.getVoices().find(v => /^(zh|yue)[-_]HK/i.test(v.lang));
+    const voice = window.speechSynthesis?.getVoices().find(v => /^(zh|yue)[-_]HK/i.test(v.lang));
     if (!voice) return say("This browser has no Cantonese voice. Try Safari or Chrome on a Mac.", true);
     const u = new SpeechSynthesisUtterance(current.text);
     u.voice = voice; u.lang = voice.lang; u.rate = 0.8;
@@ -114,6 +117,7 @@ function recorder(say) {
   } }, "Hear a computer voice");
 
   function ready() {
+    if (online && !online.isReady()) return say("Spein needs its speech model first. Press “Get Spein ready” above, or wait for it to finish.", true), false;
     const n = han(current.text).length, s = current.jyutping.trim().split(/\s+/).filter(Boolean);
     if (!n) return say("Type a sentence first.", true), false;
     if (s.length !== n || s.includes("?")) return say(`The sentence has ${n} characters, so it needs ${n} Jyutping syllables.`, true), false;
@@ -121,7 +125,8 @@ function recorder(say) {
   }
   async function start() {
     if (!ready()) return;
-    say(""); speechSynthesis.cancel(); cancelled = false;
+    say(""); window.speechSynthesis?.cancel(); cancelled = false;
+    if (!navigator.mediaDevices?.getUserMedia || !window.MediaRecorder) return say("This browser cannot record. Open this page in Chrome or Safari instead.");
     try { stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: true } }); }
     catch (e) {
       return say(e.name === "NotAllowedError" ? "The browser is blocking the microphone. Allow it for this page in the address bar, then press Record again."
@@ -154,7 +159,7 @@ function recorder(say) {
     cancelAnimationFrame(frame); stream?.getTracks().forEach(t => t.stop()); ctx?.close(); rec = stream = ctx = null;
     button.classList.remove("on"); label.textContent = "Record"; meter.hidden = true; pick.disabled = hear.disabled = false;
   }
-  stopEverything = () => { cancelled = true; speechSynthesis.cancel(); rec ? rec.stop() : stream && release(); };
+  stopEverything = () => { cancelled = true; window.speechSynthesis?.cancel(); rec ? rec.stop() : stream && release(); };
 
   async function send(blob, source) {
     if (!ready()) return;
@@ -171,7 +176,7 @@ function recorder(say) {
 async function result(id) {
   const r = await api("api/runs/" + id), s = r.summary;
   if (!sentences.length) sentences = await api("api/sentences");
-  const audio = el("audio", { src: `api/runs/${id}/audio`, preload: "auto" });
+  const audio = el("audio", { src: online ? online.audioUrl(id) : `api/runs/${id}/audio`, preload: "auto" });
   let timer = null;
   const play = (a = 0, b = null) => {
     clearInterval(timer); audio.currentTime = a;
@@ -249,7 +254,8 @@ function pitchChart(x, [lo, hi]) {
 async function runs() {
   const all = await api("api/runs");
   show(el("div", { class: "sheet stack" }, el("h1", {}, "Past runs"),
-    el("p", { class: "soft" }, "Every row is a check Spein really ran. Rows tagged “Sample” used a computer voice, not a person."),
+    el("p", { class: "soft" }, online ? "The checks from this visit. They are only on this device, and they go when you close or reload the page."
+      : "Every row is a check Spein really ran. Rows tagged “Sample” used a computer voice, not a person."),
     all.length ? el("div", { class: "scroll" }, el("table", { class: "list" },
       el("thead", {}, el("tr", {}, ["Sentence", "Who spoke", "When"].map(h => el("th", { scope: "col" }, h)), el("th", { scope: "col", class: "num" }, "Right"), el("th", { scope: "col", class: "num" }, "Score"))),
       el("tbody", {}, all.map(r => el("tr", {}, el("td", {}, el("a", { href: "#/run/" + r.id }, yue(r.text)), r.note ? el("div", { class: "soft small" }, r.note) : null),
@@ -288,7 +294,8 @@ async function log() {
     const text = e.event === "evaluation" ? `Accuracy test: planted mistakes caught ${e.planted_caught}, false alarms ${e.false_alarms_sample_voice} (sample voice) and ${e.false_alarms_public_humans} (real people)` : `Not checked: ${e.reason}`;
     return el("details", {}, el("summary", {}, el("time", {}, when(e.logged)), text), el("pre", { class: "small scroll" }, JSON.stringify(e, null, 1)));
   };
-  show(el("div", { class: "sheet stack log" }, el("h1", {}, "Log"), el("p", { class: "soft" }, "Written by the program as it runs, newest first. The raw file is runs/log.jsonl."), all.length ? el("div", {}, all.map(entry)) : el("p", {}, "Nothing logged yet.")));
+  show(el("div", { class: "sheet stack log" }, el("h1", {}, "Log"), el("p", { class: "soft" }, online ? "What Spein did during this visit, newest first. It goes when you close or reload the page."
+    : "Written by the program as it runs, newest first. The raw file is runs/log.jsonl."), all.length ? el("div", {}, all.map(entry)) : el("p", {}, "Nothing logged yet.")));
 }
 
 // ---------- routing ----------
