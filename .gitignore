@@ -1,0 +1,26 @@
+# Private: voice recordings, their results and the log. Never publish these.
+runs/
+
+# Any other audio, wherever it is saved. Only the public FLEURS clips are allowed.
+*.wav
+*.opus
+*.ogg
+*.oga
+*.m4a
+*.mp3
+*.mp4
+*.aac
+*.flac
+*.aiff
+*.aif
+*.caf
+*.webm
+!data/public_clips/*.wav
+
+# Too big for GitHub
+models/
+.venv/
+
+# Clutter
+__pycache__/
+.DS_Store

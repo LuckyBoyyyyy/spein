@@ -1,0 +1,18 @@
+{
+ "source": "Google FLEURS, Cantonese (yue_hant_hk), validation split, https://huggingface.co/datasets/google/fleurs, licence CC BY 4.0",
+ "note": "Read by adult volunteers. Jyutping below was written by hand for this project.",
+ "clips": [
+  {"id":"1549","text":"這些理論認為人們有一些需求或渴望，在長大成人的過程中內化了。","jyutping":"ze5 se1 lei5 leon6 jing6 wai4 jan4 mun4 jau5 jat1 se1 seoi1 kau4 waak6 hot3 mong6 zoi6 zoeng2 daai6 sing4 jan4 dik1 gwo3 cing4 zung1 noi6 faa3 liu5"},
+  {"id":"1545","text":"咖哩依據液體含量多寡，而有「乾」或「濕」之分。","jyutping":"gaa3 lei1 ji1 geoi3 jik6 tai2 ham4 loeng6 do1 gwaa2 ji4 jau5 gon1 waak6 sap1 zi1 fan1"},
+  {"id":"1607","text":"值得在這座迷人村莊漫步半小時。","jyutping":"zik6 dak1 zoi6 ze5 zo6 mai4 jan4 cyun1 zong1 maan6 bou6 bun3 siu2 si4"},
+  {"id":"1551","text":"他們仍在試著判斷撞擊的規模以及對地球的影響。","jyutping":"taa1 mun4 jing4 zoi6 si3 zoek6 pun3 dyun3 zong6 gik1 dik1 kwai1 mou4 ji5 kap6 deoi3 dei6 kau4 dik1 jing2 hoeng2"},
+  {"id":"1577","text":"對我來說這似乎不合理；這肯定不公平。","jyutping":"deoi3 ngo5 loi4 syut3 ze5 ci5 fu4 bat1 hap6 lei5 ze5 hang2 ding6 bat1 gung1 ping4"},
+  {"id":"1570","text":"它也沒有權力撤銷州與州之間的稅法和關稅。","jyutping":"taa1 jaa5 mut6 jau5 kyun4 lik6 cit3 siu1 zau1 jyu5 zau1 zi1 gaan1 dik1 seoi3 faat3 wo4 gwaan1 seoi3"},
+  {"id":"1528","text":"針對有幼童的家庭，有些節慶會場會安排專屬的露營區域。","jyutping":"zam1 deoi3 jau5 jau3 tung4 dik1 gaa1 ting4 jau5 se1 zit3 hing3 wui6 coeng4 wui5 on1 paai4 zyun1 suk6 dik1 lou6 jing4 keoi1 wik6"},
+  {"id":"1581","text":"亞馬遜河也是地球上最寬的河流，有些河段能達到六英里寬。","jyutping":"aa3 maa5 seon3 ho4 jaa5 si6 dei6 kau4 soeng6 zeoi3 fun1 dik1 ho4 lau4 jau5 se1 ho4 dyun6 nang4 daat6 dou3 luk6 jing1 lei5 fun1"},
+  {"id":"1659","text":"科學家說相撞造成的爆炸力道非常可觀。","jyutping":"fo1 hok6 gaa1 syut3 soeng1 zong6 zou6 sing4 dik1 baau3 zaa3 lik6 dou6 fei1 soeng4 ho2 gun1"},
+  {"id":"1587","text":"本季該疾病的首個案例是在七月底上報的。","jyutping":"bun2 gwai3 goi1 zat6 beng6 dik1 sau2 go3 on3 lai6 si6 zoi6 cat1 jyut6 dai2 soeng6 bou3 dik1"},
+  {"id":"1612","text":"水溢出堤防的範圍寬達一百英尺。","jyutping":"seoi2 jat6 ceot1 tai4 fong4 dik1 faan6 wai4 fun1 daat6 jat1 baak3 jing1 cek3"},
+  {"id":"1598","text":"雖然車輛撞到房屋時有三人正在屋內，但無人受傷。","jyutping":"seoi1 jin4 ce1 loeng2 zong6 dou3 fong4 uk1 si4 jau5 saam1 jan4 zing3 zoi6 uk1 noi6 daan6 mou4 jan4 sau6 soeng1"}
+ ]
+}

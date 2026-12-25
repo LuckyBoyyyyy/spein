@@ -1,0 +1,17 @@
+{
+ "note": "The Mac's built-in Cantonese voice (Sinji) reads the sentence with one character swapped, so exactly one syllable is wrong and we know which. Speech is made up: treat as sample audio.",
+ "items": [
+  ["park","天","田","tin4","tone"],["park","公","江","gong1","ending"],["park","去","許","heoi2","tone"],["park","氣","喜","hei2","tone"],
+  ["morning","師","沙","saa1","ending"],["morning","早","草","cou2","start"],["morning","老","路","lou6","tone"],
+  ["thanks","幫","邊","bin1","ending"],["thanks","謝","射","se6","start"],["thanks","多","拖","to1","start"],
+  ["water","水","稅","seoi3","tone"],["water","飲","感","gam2","start"],["water","杯","包","baau1","ending"],
+  ["price","幾","記","gei3","tone"],["price","多","拖","to1","start"],["price","該","街","gaai1","ending"],
+  ["family","四","死","sei2","tone"],["family","人","銀","ngan4","start"],["family","有","右","jau6","tone"],
+  ["apple","食","石","sek6","ending"],["apple","果","過","gwo3","tone"],["apple","蘋","明","ming4","start"],
+  ["count","三","山","saan1","ending"],["count","九","救","gau3","tone"],["count","七","不","bat1","start"],
+  ["toilet","手","瘦","sau3","tone"],["toilet","洗","底","dai2","start"],["toilet","間","家","gaa1","ending"],
+  ["rain","雨","魚","jyu4","tone"],["rain","帶","大","daai6","tone"],["rain","遮","知","zi1","ending"],
+  ["fruit","買","賣","maai6","tone"],["fruit","新","心","sam1","ending"],["fruit","咗","坐","co5","start"],
+  ["cat","貓","包","baau1","start"],["cat","凳","燈","dang1","tone"],["cat","張","裝","zong1","ending"]
+ ]
+}
