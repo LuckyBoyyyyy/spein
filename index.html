@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Read a Cantonese sentence aloud and see which syllables came out wrong. A prototype that runs in your browser.">
+<title>Spein: Cantonese pronunciation check</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='white' stroke='%2358a88a' stroke-width='3'/><ellipse cx='16' cy='16' rx='10' ry='9' fill='none' stroke='%23c8281e' stroke-width='3'/></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#/">Spein</a>
+  <nav aria-label="Main">
+    <a href="#/" data-nav="practise">Practise</a>
+    <a href="#/runs" data-nav="runs">Past runs</a>
+    <a href="#/accuracy" data-nav="accuracy">How accurate is it?</a>
+    <a href="#/log" data-nav="log">Log</a>
+  </nav>
+</header>
+<main id="view" tabindex="-1"></main>
+<div id="live" class="sr" aria-live="polite"></div>
+<footer class="foot">Spein is a prototype and makes mistakes. It has not been tested on children or learners. <a href="https://github.com/LuckyBoyyyyy/spein">Code</a> and <a href="licences.txt">credits</a></footer>
+<script>window.SPEIN_ONLINE = true</script>
+<script type="module" src="app.js"></script>
+</body>
+</html>

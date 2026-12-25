@@ -1,0 +1,14 @@
+[
+ {"id": "park", "text": "今日天氣好好，我哋去公園玩。", "jyutping": "gam1 jat6 tin1 hei3 hou2 hou2 ngo5 dei6 heoi3 gung1 jyun2/jyun4 waan2", "english": "The weather is lovely today, let's go play in the park.", "level": "Everyday"},
+ {"id": "morning", "text": "早晨，老師好。", "jyutping": "zou2 san4 lou5 si1 hou2", "english": "Good morning, teacher.", "level": "First words"},
+ {"id": "thanks", "text": "多謝你幫我。", "jyutping": "do1 ze6 nei5 bong1 ngo5", "english": "Thank you for helping me.", "level": "First words"},
+ {"id": "water", "text": "我想飲一杯水。", "jyutping": "ngo5 soeng2 jam2 jat1 bui1 seoi2", "english": "I would like a glass of water.", "level": "First words"},
+ {"id": "price", "text": "唔該，呢個幾多錢？", "jyutping": "m4 goi1 ni1/nei1 go3 gei2 do1 cin2", "english": "Excuse me, how much is this?", "level": "Everyday"},
+ {"id": "family", "text": "我屋企有四個人。", "jyutping": "ngo5 uk1/nguk1 kei2 jau5 sei3 go3 jan4", "english": "There are four people in my family.", "level": "Everyday"},
+ {"id": "apple", "text": "佢鍾意食蘋果。", "jyutping": "keoi5 zung1 ji3 sik6 ping4 gwo2", "english": "She or he likes eating apples.", "level": "Everyday"},
+ {"id": "count", "text": "一二三四五六七八九十。", "jyutping": "jat1 ji6 saam1 sei3 ng5/m5 luk6 cat1 baat3 gau2 sap6", "english": "One to ten.", "level": "First words"},
+ {"id": "toilet", "text": "請問洗手間喺邊度？", "jyutping": "cing2/ceng2 man6 sai2 sau2 gaan1 hai2 bin1 dou6", "english": "Excuse me, where is the washroom?", "level": "Everyday"},
+ {"id": "rain", "text": "聽日會落雨，記得帶遮。", "jyutping": "ting1 jat6 wui5 lok6 jyu5 gei3 dak1 daai3 ze1", "english": "It will rain tomorrow, remember your umbrella.", "level": "Harder"},
+ {"id": "fruit", "text": "媽媽買咗新鮮生果。", "jyutping": "maa4/maa1 maa1 maai5 zo2 san1 sin1 saang1 gwo2", "english": "Mum bought fresh fruit.", "level": "Harder"},
+ {"id": "cat", "text": "小貓瞓喺張凳下面。", "jyutping": "siu2 maau1 fan3 hai2 zoeng1 dang3 haa6 min6", "english": "The kitten is sleeping under the stool.", "level": "Harder"}
+]
