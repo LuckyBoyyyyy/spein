@@ -55,7 +55,7 @@ export function gate(el) {
   const draw = s => {
     if (box.isConnected === false && box.dataset.seen) return watchers.delete(draw);
     box.dataset.seen = box.isConnected ? "1" : ""; box.hidden = s.stage === "ready"; meter.hidden = s.stage !== "downloading"; go.hidden = !["idle", "error"].includes(s.stage);
-    if (s.stage === "idle") text.textContent = "First, Spein downloads its speech model: about 200 MB, once per device. Wi-Fi is best.";
+    if (s.stage === "idle") text.textContent = "First, your browser downloads Spein's speech model: about 200 MB, only the first time. Nothing is installed. Wi-Fi is best.";
     if (s.stage === "downloading") { text.textContent = s.total ? `Downloading the speech model: ${mb(s.done)} of ${mb(s.total)} MB` : "Starting the download…"; bar.style.transform = `scaleX(${s.total ? s.done / s.total : 0})`; }
     if (s.stage === "starting") text.textContent = "Starting the speech model. This can take up to a minute on a phone.";
     if (s.stage === "error") { text.textContent = s.message; go.textContent = "Try again"; }
