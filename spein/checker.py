@@ -15,7 +15,7 @@ from .jyutping import TONES, han, valid
 
 ROOT = Path(__file__).resolve().parent.parent
 RUNS = ROOT / "runs"
-MODEL = "char-ctc"
+MODEL = "char-ctc-4bit"
 MAX_SECONDS = 20
 SOURCES = {"mic": "Live microphone", "file": "Uploaded recording", "sample": "Sample: computer voice", "public": "Public human clip (FLEURS)"}
 _rec, _load_lock, _write_lock = None, threading.Lock(), threading.Lock()

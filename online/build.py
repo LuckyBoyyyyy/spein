@@ -54,7 +54,7 @@ def main(model, ort, results, out):
         (out / d).mkdir()
     for f in ("sentences.json", "readings.txt"):
         shutil.copy(ROOT / "data" / f, out / "data")
-    shutil.copy(ROOT / "models/char-ctc/vocab.json", out / "data")
+    shutil.copy(ROOT / "models/char-ctc-4bit/vocab.json", out / "data")
     for f in ("selftest.bin", "selftest.json"):
         shutil.copy(ROOT / "online" / f, out / "data")
     (out / "data/evaluation.json").write_text(json.dumps(evaluation(results), ensure_ascii=False), encoding="utf-8")

@@ -34,10 +34,9 @@ class Recogniser:
     """A CTC speech model whose output is folded into Jyutping syllable probabilities."""
 
     def __init__(self, folder: str):
-        import torch
-        from transformers import Wav2Vec2ForCTC
-        self.torch, self.name = torch, folder
-        self.model = Wav2Vec2ForCTC.from_pretrained(MODELS / folder).eval()
+        import onnxruntime
+        self.name = folder
+        self.model = onnxruntime.InferenceSession(MODELS / folder / "model.onnx", providers=["CPUExecutionProvider"])
         self.lock = threading.Lock()
         vocab = json.loads((MODELS / folder / "vocab.json").read_text(encoding="utf-8"))
         self.blank = [vocab["[PAD]"]] + ([vocab["|"]] if "|" in vocab else [])  # "|" is only a word gap
@@ -54,8 +53,10 @@ class Recogniser:
     def frames(self, audio: np.ndarray):
         """-> gap probability [T], and probability of every symbol [T, V], one row per 20 ms"""
         x = (audio - audio.mean()) / (audio.std() + 1e-7)
-        with self.lock, self.torch.no_grad():
-            p = self.torch.softmax(self.model(self.torch.from_numpy(x)[None]).logits[0].float(), -1).numpy()
+        with self.lock:
+            z = self.model.run(None, {"audio": x.astype(np.float32)[None]})[0][0].astype(np.float64)
+        p = np.exp(z - z.max(1, keepdims=True))
+        p /= p.sum(1, keepdims=True)
         return p[:, self.blank].sum(1), p
 
     def transcript(self, p: np.ndarray) -> str:

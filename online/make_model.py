@@ -1,6 +1,7 @@
 """Shrinks the speech model from 1.2 GB to about 190 MB so that a browser can run it.
 
-  pip install onnx onnxruntime onnxscript
+  pip install torch transformers onnx onnxruntime onnxscript
+  hf download ctl/wav2vec2-large-xlsr-cantonese --local-dir models/char-ctc     (the full 1.2 GB model, only needed for this)
   python online/make_model.py <output folder>
 
 1. Convert the model to ONNX.  2. Store the big tables with 4 bits per number instead of 32.  3. Store the rest with 16 bits.

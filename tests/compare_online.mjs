@@ -6,7 +6,7 @@ import { check, Symbols, parseReadings, han } from "../online/engine.js";
 const [, , clips, py, model, ortDir, part = "0", parts = "1"] = process.argv, root = new URL("../", import.meta.url);
 const ort = await import(pathToFileURL(`${ortDir}/ort.node.min.mjs`).href);
 ort.env.wasm.numThreads = 3; ort.env.logLevel = "error";
-const sy = new Symbols(JSON.parse(readFileSync(new URL("models/char-ctc/vocab.json", root))), parseReadings(readFileSync(new URL("data/readings.txt", root), "utf8")));
+const sy = new Symbols(JSON.parse(readFileSync(new URL("models/char-ctc-4bit/vocab.json", root))), parseReadings(readFileSync(new URL("data/readings.txt", root), "utf8")));
 const s = await ort.InferenceSession.create(new Uint8Array(readFileSync(model)), { executionProviders: ["wasm"] });
 const run = async a => { const { logits } = await s.run({ audio: new ort.Tensor("float32", a, [1, a.length]) }); return { logits: logits.data, T: logits.dims[1] }; };
 const wav = f => { const b = readFileSync(f), d = b.indexOf("data") + 8, n = (b.length - d) >> 1; return Float32Array.from({ length: n }, (_, i) => b.readInt16LE(d + 2 * i) / 32768); };

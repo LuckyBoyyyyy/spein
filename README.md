@@ -1,11 +1,13 @@
 # Spein
 
+**[Try it in your browser](https://luckyboyyyyy.github.io/spein/)**
+
 Spein checks Cantonese pronunciation. Someone reads a sentence aloud, and Spein marks each syllable the way a teacher marks a practice book: ticks for the right ones, red circles for the wrong ones, and a note on whether the start, the ending or the tone was off.
 
 It is a prototype. There are two versions, and neither needs an account or an API key:
 
 - **Online:** open **https://luckyboyyyyy.github.io/spein/** in Chrome or Safari. The first visit downloads a 200 MB speech model. Recordings are checked inside the browser and are never uploaded.
-- **On a Mac:** the full version, which also works without the internet and keeps a history of runs.
+- **On a Mac:** works without the internet and keeps a history of runs.
 
 ## Start the Mac version
 
@@ -35,9 +37,9 @@ The pitch drawing is worked out separately from the sound itself. It is there to
 
 ## How the online version works
 
-There is no server. The browser downloads the page and a smaller copy of the speech model, then does the checking itself, on the graphics chip if it has a usable one and on the processor if not. Before trusting a device, it runs a short test clip and compares the answer. Results stay in that browser tab and go when it is closed.
+There is no server. The browser downloads the page and the speech model, then does the checking itself, on the graphics chip if it has a usable one and on the processor if not. Before trusting a device, it runs a short test clip and compares the answer. Results stay in that browser tab and go when it is closed.
 
-The model is 199 MB instead of 1.2 GB because its numbers are stored with 4 bits instead of 32. The checking code was rewritten in JavaScript (`online/engine.js`). Given the same model output, it marks all 610 test syllables exactly as the Python version does.
+Both versions use the same small copy of the speech model. It is 199 MB instead of 1.2 GB because most of its numbers are stored with 4 bits instead of 32. The full model caught the same 32 of 37 planted mistakes. The checking code was rewritten in JavaScript (`online/engine.js`). Given the same model output, it marks all 610 test syllables exactly as the Python version does.
 
 ## What was measured
 
@@ -47,7 +49,7 @@ Full details are on the "How accurate is it?" page and in `data/evaluation.json`
 |---|---|---|
 | Sample: computer voice with one planted mistake per sentence | 32 of 37 caught | 32 of 37 caught |
 | Sample: computer voice reading correctly | 4 of 91 syllables marked by mistake | 4 of 91 |
-| Public recordings of adults reading formal Chinese | 45 of 234 syllables marked by mistake | 46 of 234 |
+| Public recordings of adults reading formal Chinese | 47 of 234 syllables marked by mistake | 46 of 234 |
 
 Limits worth saying out loud:
 
@@ -66,9 +68,9 @@ Limits worth saying out loud:
 
 | What | From | Licence |
 |---|---|---|
-| Speech model, unchanged except for file format (`models/char-ctc`) | [ctl/wav2vec2-large-xlsr-cantonese](https://huggingface.co/ctl/wav2vec2-large-xlsr-cantonese), built on Meta's wav2vec2-large-xlsr-53 and trained on Mozilla Common Voice | Apache 2.0 |
+| Speech model, compressed for this project but not trained by it (`models/char-ctc-4bit`) | [ctl/wav2vec2-large-xlsr-cantonese](https://huggingface.co/ctl/wav2vec2-large-xlsr-cantonese), built on Meta's wav2vec2-large-xlsr-53 and trained on Mozilla Common Voice | Apache 2.0 |
 | 12 human clips and their sentences (`data/public_clips`) | [Google FLEURS](https://huggingface.co/datasets/google/fleurs), Cantonese | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
-| Libraries | PyTorch, Hugging Face Transformers, NumPy, SoundFile, FastAPI, Uvicorn, ffmpeg | Open source, see each project |
+| Libraries | ONNX Runtime, NumPy, SoundFile, FastAPI, Uvicorn, ffmpeg | Open source, see each project |
 | Browser runtime for the online version | [ONNX Runtime Web](https://github.com/microsoft/onnxruntime), Microsoft | MIT |
 | Sample voice | Sinji, built into macOS | Apple |
 
@@ -85,13 +87,15 @@ The checking, scoring, pitch tracking, web pages, practice sentences and reading
 
 ## Set it up on another Mac
 
-The speech model (1.2 GB) is too big for GitHub, so it is downloaded once from Hugging Face. No account is needed. You need Python 3.12 and [Homebrew](https://brew.sh). In Terminal, inside this folder:
+You need Python 3.12 and [Homebrew](https://brew.sh). In Terminal, inside this folder:
 
 ```bash
 brew install ffmpeg
 python3.12 -m venv .venv
 .venv/bin/pip install -r requirements.txt
-.venv/bin/hf download ctl/wav2vec2-large-xlsr-cantonese config.json preprocessor_config.json special_tokens_map.json tokenizer_config.json vocab.json pytorch_model.bin --local-dir models/char-ctc
+.venv/bin/python -m spein.get_model
 ```
+
+The last line downloads the speech model (about 200 MB) from Spein's own website, because it is too big for the code on GitHub. No account is needed.
 
 Then double-click **Start Spein.command**. To fill **Past runs** with the public clips and the computer-voice samples, run `.venv/bin/python -m tests.demo_runs`. The samples need the Mac's Cantonese voice, Sinji.

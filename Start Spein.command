@@ -3,7 +3,7 @@
 cd "$(dirname "$0")" || exit 1
 PORT=8110
 URL="http://localhost:$PORT"
-export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 PATH="/opt/homebrew/bin:/usr/local/bin:$PATH"
+export PATH="/opt/homebrew/bin:/usr/local/bin:$PATH"
 
 if curl -s -m 2 "$URL/api/status" >/dev/null; then
   echo "Spein is already running."
@@ -11,6 +11,8 @@ if curl -s -m 2 "$URL/api/status" >/dev/null; then
   exit 0
 fi
 if ! command -v ffmpeg >/dev/null; then echo "Spein needs ffmpeg. Install it with: brew install ffmpeg"; read -r -p "Press Return to close."; exit 1; fi
+
+if [ ! -f models/char-ctc-4bit/model.onnx ]; then ./.venv/bin/python -m spein.get_model || { read -r -p "Press Return to close."; exit 1; }; fi
 
 echo "Starting Spein. The page opens by itself in a few seconds."
 echo "Keep this window open while you use it."

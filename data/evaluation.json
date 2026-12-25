@@ -1,6 +1,6 @@
 {
- "time": "2026-12-25T05:15:48+08:00",
- "model": "char-ctc",
+ "time": "2026-12-26T05:01:13+08:00",
+ "model": "char-ctc-4bit",
  "planted": {
   "n": 37,
   "caught": 32,
@@ -235,7 +235,7 @@
     "said_char": "銀",
     "kind": "start",
     "status": "wrong",
-    "heard": "man6",
+    "heard": "ngan4",
     "caught": true,
     "part_named": true
    },
@@ -330,7 +330,7 @@
     "said": "sau3",
     "said_char": "瘦",
     "kind": "tone",
-    "status": "wrong",
+    "status": "unsure",
     "heard": "sau6",
     "caught": true,
     "part_named": true
@@ -507,11 +507,11 @@
  "human": {
   "clips": 12,
   "syllables": 234,
-  "flagged": 45,
-  "good": 189,
-  "unsure": 10,
+  "flagged": 47,
+  "good": 187,
+  "unsure": 11,
   "wrong": 34,
-  "missing": 1,
+  "missing": 2,
   "flags": [
    {
     "char": "這",
@@ -529,7 +529,7 @@
     "char": "們",
     "expected": "mun4",
     "heard": "mun5",
-    "status": "unsure"
+    "status": "wrong"
    },
    {
     "char": "渴",
@@ -565,13 +565,13 @@
     "char": "內",
     "expected": "noi6",
     "heard": "loi4",
-    "status": "wrong"
+    "status": "unsure"
    },
    {
     "char": "化",
     "expected": "faa3",
     "heard": "faai3",
-    "status": "unsure"
+    "status": "wrong"
    },
    {
     "char": "哩",
@@ -582,13 +582,13 @@
    {
     "char": "含",
     "expected": "ham4",
-    "heard": "hang4",
+    "heard": "haang4",
     "status": "unsure"
    },
    {
     "char": "量",
     "expected": "loeng6",
-    "heard": "nang4",
+    "heard": "loeng2",
     "status": "wrong"
    },
    {
@@ -596,6 +596,12 @@
     "expected": "gwaa2",
     "heard": "gwaai3",
     "status": "wrong"
+   },
+   {
+    "char": "乾",
+    "expected": "gon1",
+    "heard": "gong1",
+    "status": "unsure"
    },
    {
     "char": "濕",
@@ -727,7 +733,7 @@
     "char": "底",
     "expected": "dai2",
     "heard": "dai1",
-    "status": "wrong"
+    "status": "unsure"
    },
    {
     "char": "上",
@@ -774,8 +780,14 @@
    {
     "char": "在",
     "expected": "zoi6",
-    "heard": "zou2",
+    "heard": "jau5",
     "status": "wrong"
+   },
+   {
+    "char": "屋",
+    "expected": "uk1",
+    "heard": null,
+    "status": "missing"
    },
    {
     "char": "無",
@@ -792,11 +804,11 @@
   "water": 100,
   "price": 100,
   "family": 88,
-  "apple": 96,
-  "count": 98,
+  "apple": 95,
+  "count": 97,
   "toilet": 100,
   "rain": 87,
-  "fruit": 98,
+  "fruit": 95,
   "cat": 90
  }
 }
